@@ -1,0 +1,329 @@
+/* Invoice Modal Styles */
+
+.invoice-modal .ant-modal-content {
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.invoice-modal .ant-modal-close {
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    background: rgba(243, 244, 246, 0.6);
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.invoice-modal .ant-modal-close:hover {
+    background: #e5e7eb;
+}
+
+.invoice-modal-header {
+    text-align: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed #e2e8f0;
+    margin-bottom: 0.75rem;
+}
+
+.invoice-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.invoice-subtitle {
+    display: block;
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.invoice-body {
+    padding: 1rem 1.25rem;
+}
+
+.invoice-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.invoice-label {
+    font-size: 0.95rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.invoice-value {
+    font-size: 0.85rem;
+    color: #1e293b;
+    font-weight: 600;
+    text-align: right;
+}
+
+.invoice-details-box {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border: 1px solid #f1f5f9;
+}
+
+.invoice-detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.invoice-detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.invoice-total-box {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+}
+
+.invoice-total-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.invoice-total-detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.invoice-total-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.invoice-total-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.invoice-total-detail-row.success .invoice-total-amount {
+    color: #00D084;
+}
+
+.invoice-total-detail-row.pending .invoice-total-amount {
+    color: #ef4444;
+}
+
+.invoice-footer-message {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+/* Modal Footer Buttons */
+.invoice-modal .ant-modal-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #ffffff;
+    margin: 0;
+    /* Override default marginTop */
+}
+
+.invoice-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    width: 100%;
+}
+
+.invoice-btn {
+    height: 38px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.invoice-btn-secondary {
+    background: white;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.invoice-btn-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.invoice-btn-primary {
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1);
+}
+
+.invoice-btn-primary:hover {
+    background: #1e293b;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(15, 23, 42, 0.15);
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .invoice-modal {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        z-index: 9999;
+        box-shadow: none !important;
+    }
+
+    .invoice-modal .ant-modal-content {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        height: 100%;
+        visibility: visible;
+        padding: 0;
+    }
+
+    .invoice-body {
+        visibility: visible;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .invoice-body * {
+        visibility: visible;
+    }
+
+    /* Hide Close/Print buttons and close icon */
+    .ant-modal-footer,
+    .ant-modal-close,
+    .invoice-btn {
+        display: none !important;
+    }
+
+    /* Ensure clean white background */
+    body,
+    html,
+    .invoice-modal {
+        background: white;
+    }
+}
+
+/* Mobile Responsive Tweaks */
+@media (max-width: 640px) {
+    .invoice-modal {
+        max-width: 95% !important;
+        margin: 0 auto !important;
+        top: 20px !important;
+        padding-bottom: 0 !important;
+    }
+
+    .invoice-body {
+        padding: 1rem;
+    }
+
+    /* Row Layout */
+    /* Row Layout */
+    .invoice-row,
+    .invoice-detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.75rem;
+    }
+
+    .invoice-label {
+        font-size: 0.85rem;
+        color: #64748b;
+        /* Muted label */
+        white-space: nowrap;
+        margin-right: 1rem;
+        padding-top: 2px;
+        /* Visual alignment with first line of value */
+        flex-shrink: 0;
+    }
+
+    .invoice-value {
+        font-size: 0.85rem;
+        color: #1e293b;
+        font-weight: 600;
+        text-align: right;
+        flex: 1;
+        word-break: break-word;
+        line-height: 1.4;
+    }
+
+    /* Time Slot specific styling for mobile chips/stack */
+    .invoice-time-slot-line {
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    .invoice-value-multiline {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    /* Total Row */
+    /* Total Row */
+    .invoice-total-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem;
+        margin-top: 0.75rem;
+        background-color: #f8fafc;
+        border-radius: 12px;
+    }
+
+    .invoice-total-label {
+        font-size: 1rem;
+        color: #475569;
+    }
+
+    .invoice-total-amount {
+        font-size: 1.1rem;
+        color: #00A8FF;
+    }
+
+    .invoice-brand {
+        font-size: 1.25rem;
+    }
+}

@@ -1,0 +1,40 @@
+/* Error Boundary Styles */
+
+.error-boundary-container {
+    padding: 40px;
+    font-family: sans-serif;
+}
+
+.error-boundary-title {
+    color: #EF4444;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.error-details-box {
+    background: #FEF2F2;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #FCA5A5;
+}
+
+.error-subtitle {
+    margin-top: 0;
+    color: #991B1B;
+}
+
+.error-subtitle-trace {
+    margin-top: 20px;
+    color: #991B1B;
+}
+
+.error-pre {
+    color: #B91C1C;
+    overflow-x: auto;
+}
+
+.error-stack {
+    color: #7F1D1D;
+    font-size: 12px;
+    overflow-x: auto;
+}

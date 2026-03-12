@@ -1,0 +1,273 @@
+/* Login Popup Modal Refined Styles */
+
+/* Modal Container Override */
+.login-popup-modal .ant-modal-content {
+    border-radius: 28px !important;
+    overflow: hidden;
+    padding: 0 !important;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.15) !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    /* Slightly tighter width for modern look */
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.login-modal-body {
+    padding: 40px 32px 48px;
+    /* Balanced padding */
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header & Back Arrow */
+.login-back-arrow {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #1a1a1a;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    z-index: 10;
+}
+
+.login-back-arrow:hover {
+    background-color: #f5f5f5;
+}
+
+/* Brand Logo */
+.brand-logo-container {
+    width: 80px;
+    height: 80px;
+    margin-top: 20px;
+    /* Blue/Green modern gradient */
+    background: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
+    background: linear-gradient(135deg, #2af598 0%, #009efd 100%);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    /* Subtle shadow as requested */
+    box-shadow: 0 12px 24px -8px rgba(0, 158, 253, 0.4);
+}
+
+.brand-logo-icon {
+    font-size: 36px;
+    color: #fff;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Typography */
+.login-title-main {
+    font-size: 22px !important;
+    /* Reduced to fit long text on one line */
+    font-weight: 800 !important;
+    color: #000000 !important;
+    margin: 0 0 8px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+    /* Force one line */
+}
+
+.login-subtitle-main {
+    font-size: 16px;
+    color: #6b7280;
+    /* Cool gray */
+    margin-bottom: 24px;
+    /* Reduced from 40px */
+    display: block;
+    font-weight: 400;
+}
+
+/* Input Group */
+.login-input-group {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    /* Smooth rounded corners */
+    padding: 6px 16px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    width: 100%;
+    height: 56px;
+    /* Taller touch target */
+}
+
+.login-input-group:focus-within {
+    border-color: #000;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.prefix-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin-right: 14px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.custom-clean-input {
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    color: #111827 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    letter-spacing: 0.5px;
+    height: 100% !important;
+    width: 100%;
+}
+
+.custom-clean-input::placeholder {
+    color: #9CA3AF;
+    font-weight: 400;
+}
+
+/* Button */
+.login-continue-btn {
+    background-color: #0C831F !important;
+    border: none !important;
+    height: 56px !important;
+    /* Taller button matches input */
+    border-radius: 16px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    width: 100%;
+    color: #fff !important;
+    box-shadow: 0 4px 6px -1px rgba(12, 131, 31, 0.2);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-continue-btn:hover:not(:disabled) {
+    background-color: #0A701A !important;
+    box-shadow: 0 8px 12px -2px rgba(12, 131, 31, 0.3);
+}
+
+.login-continue-btn:active:not(:disabled) {
+    box-shadow: none;
+}
+
+.login-continue-btn:disabled {
+    background-color: #E5E7EB !important;
+    color: #9CA3AF !important;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* OTP Styling */
+.otp-container {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 32px;
+    /* Reduced from 32px 0 40px */
+    width: 100%;
+}
+
+.custom-otp-input {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.custom-otp-input .ant-otp-input {
+    gap: 16px !important;
+    justify-content: center;
+}
+
+.custom-otp-input input {
+    width: 50px !important;
+    /* Slightly wider */
+    height: 50px !important;
+    border-radius: 12px !important;
+    border: 1px solid #E5E7EB !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    padding: 0 !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    /* Removed transform */
+    color: #111827;
+}
+
+.custom-otp-input input:focus {
+    border-color: #0C831F !important;
+    border-width: 2px !important;
+    caret-color: #0C831F;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Footer Legal */
+.login-legal-footer {
+    font-size: 13px;
+    color: #6B7280;
+    margin-top: 24px;
+    /* Reduced from 32px */
+    line-height: 1.6;
+    max-width: 280px;
+    /* Constrain width for clean stacking */
+}
+
+.legal-link {
+    color: #374151;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.legal-link:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+/* Media Queries for Mobile Responsiveness */
+@media (max-width: 480px) {
+    .login-popup-modal .ant-modal-content {
+        max-width: 100% !important;
+        margin: 0 !important;
+        border-radius: 20px 20px 0 0 !important;
+        /* Bottom sheet style on very small if needed, but keeping full modal mostly */
+        position: absolute;
+        bottom: 0;
+    }
+
+    .login-modal-body {
+        padding: 32px 16px 40px;
+        /* Reduced side padding from 24px to 16px for more space */
+    }
+
+    .brand-logo-container {
+        width: 72px;
+        height: 72px;
+    }
+
+    .login-title-main {
+        font-size: 19px !important;
+        /* Smaller font to fit one line */
+        letter-spacing: -0.5px;
+    }
+
+    .custom-otp-input input {
+        width: 42px !important;
+        height: 48px !important;
+        font-size: 18px !important;
+    }
+}

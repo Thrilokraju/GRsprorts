@@ -1,0 +1,560 @@
+/* Booking Flow Styles */
+
+.booking-container {
+    min-height: calc(100vh - 80px);
+    /* Adjust for header */
+    background-color: #f9fafb;
+    padding-bottom: 6rem;
+    /* Space for mobile sticky footer */
+}
+
+/* Header */
+.booking-header {
+    background: #ffffff;
+    border-bottom: 1px solid #f3f4f6;
+    position: sticky;
+    top: 80px;
+    /* Matches layout header height */
+    z-index: 40;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 640px) {
+    .booking-header {
+        top: 64px;
+        /* Standard mobile header height */
+        padding: 0.75rem 1rem;
+    }
+}
+
+.booking-header-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Responsive Header Title */
+.booking-header h1 {
+    font-size: 1.25rem !important;
+}
+
+@media (max-width: 640px) {
+    .booking-header h1 {
+        font-size: 1rem !important;
+        line-height: 1.2;
+    }
+}
+
+/* Wizard Stepper */
+.wizard-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem auto 2rem;
+    max-width: 800px;
+    padding: 0 1rem;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-direction: column;
+}
+
+.step-indicator {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #6b7280;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.step-label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.step-line {
+    height: 3px;
+    width: 4rem;
+    background: #e5e7eb;
+    margin: 0 1rem;
+    border-radius: 2px;
+    flex-shrink: 1;
+}
+
+/* Mobile Stepper Adjustments */
+@media (max-width: 640px) {
+    .wizard-stepper {
+        margin: 1.5rem auto;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .step-indicator {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.85rem;
+        margin-right: 0;
+        margin-bottom: 0.25rem;
+    }
+
+    .step-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        z-index: 10;
+        background: #f9fafb;
+        padding: 0 0.5rem;
+        flex: 1;
+    }
+
+    .step-label {
+        font-size: 0.75rem;
+    }
+
+    .step-line {
+        display: none;
+        /* Hide lines on mobile to avoid clutter */
+    }
+}
+
+.step-item.active .step-indicator {
+    background: #00D084;
+    color: white;
+}
+
+.step-item.completed .step-indicator {
+    background: #00D084;
+    color: white;
+}
+
+.step-line.active {
+    background: #00D084;
+}
+
+/* Date Picker Rail */
+.date-rail-container {
+    max-width: 1280px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.date-scroll-wrapper {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-left: 4px;
+    /* Space for shadow */
+}
+
+.date-scroll-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.horizontal-date-rail {
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    display: flex;
+}
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Mobile: 2 Columns */
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .slots-grid {
+        grid-template-columns: repeat(3, 1fr);
+        /* Tablet */
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .slots-grid {
+        grid-template-columns: repeat(4, 1fr);
+        /* Desktop */
+    }
+}
+
+.date-card {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    width: 4.5rem;
+    height: 5.5rem;
+    border-radius: 1rem;
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.date-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.date-card.selected {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+}
+
+.date-card.selected .date-card-month,
+.date-card.selected .date-card-weekday {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.date-card-month {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 2px;
+}
+
+.date-card-day {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.date-card-weekday {
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.slot-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    height: auto;
+    min-height: 80px;
+    position: relative;
+    overflow: hidden;
+    gap: 0.25rem;
+}
+
+.summary-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f9fafb;
+    width: 100%;
+}
+
+.summary-row.items-start {
+    align-items: start;
+}
+
+.slot-card:hover {
+    border-color: #00D084;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.slot-card.selected {
+    background: #d1fae5;
+    border-color: #00D084;
+}
+
+.slot-card.booked {
+    background-color: #f3f4f6;
+    border-color: #f3f4f6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.slot-card.available {
+    background: #ffffff;
+    border-color: #e5e7eb;
+}
+
+.slot-card.peak {
+    border-color: #fbbf24;
+    background-color: #fffbeb;
+}
+
+.slot-card.selected-slot {
+    border-color: #00D084 !important;
+    background-color: #e6fffa !important;
+    box-shadow: 0 0 0 2px rgba(0, 208, 132, 0.2);
+}
+
+.slot-time {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.slot-status {
+    font-size: 0.7rem;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Slot Price - Green Text */
+.slot-price {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #00D084;
+    background: transparent;
+    padding: 0;
+}
+
+/* Booking Summary Styles */
+.booking-summary-col {
+    position: relative;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    align-self: flex-start !important;
+}
+
+@media (min-width: 1024px) {
+    .booking-summary-col {
+        display: block;
+        padding-top: 0 !important;
+    }
+
+    .booking-summary-wrapper {
+        position: sticky;
+        top: 6rem;
+    }
+}
+
+.summary-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.06);
+    background: white;
+    margin-top: 0 !important;
+}
+
+.summary-content {
+    padding: 1.5rem;
+}
+
+.summary-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid #f3f4f6;
+    width: 100%;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    color: #6b7280;
+    font-weight: 500;
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.summary-value {
+    font-weight: 600;
+    color: #111827;
+    text-align: right;
+    font-size: 0.95rem;
+    max-width: 60%;
+}
+
+.summary-value-sm {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Mobile Sticky Footer */
+.mobile-booking-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.mobile-footer-total {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-footer-label {
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.mobile-footer-amount {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Hide footer on desktop */
+@media (min-width: 1024px) {
+    .mobile-booking-footer {
+        display: none;
+    }
+}
+
+.summary-total-section {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.summary-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.total-label {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.total-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #007AFF;
+}
+
+.action-button {
+    height: 3rem;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+}
+
+.action-button-disabled {
+    background-color: #f3f4f6 !important;
+    color: #9ca3af !important;
+    border: none !important;
+}
+
+.action-button-primary {
+    background-color: #007AFF !important;
+    color: white !important;
+    border: none !important;
+    transition: transform 0.2s;
+}
+
+.action-button-primary:hover {
+    transform: scale(1.02);
+}
+
+.helper-text {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+/* Steps Content Wrapper */
+.step-content-wrapper {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding-bottom: 6rem;
+}
+
+@media (min-width: 1024px) {
+    .step-content-wrapper {
+        padding-bottom: 0;
+    }
+}
+
+/* Mobile Footer Button */
+.mobile-footer-btn {
+    min-width: 160px;
+}
+
+.slot-card.selected-slot .slot-price {
+    color: #00D084 !important;
+}
+
+/* Calendar Styles */
+.booking-calendar-container {
+    background: white;
+    border-radius: 12px;
+}
+
+.calendar-wrapper {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.5rem;
+    overflow: hidden;
+}
+
+/* Customize Ant Calendar Header */
+.calendar-wrapper .ant-picker-calendar-header {
+    padding: 8px 0;
+}
+
+/* Ensure full width on mobile */
+.ant-picker-calendar {
+    width: 100%;
+}

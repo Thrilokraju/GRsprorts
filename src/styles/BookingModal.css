@@ -1,0 +1,557 @@
+/* Booking Modal Styles */
+
+.booking-modal .ant-modal-body {
+    padding: 0 !important;
+}
+
+/* Desktop positioning: Avoid header */
+@media (min-width: 576px) {
+    .booking-modal {
+        top: 80px !important;
+        padding-bottom: 24px;
+    }
+}
+
+/* Mobile positioning: Centered/Bottom optimized */
+@media (max-width: 575px) {
+    .booking-modal {
+        top: 20px !important;
+        margin: 0 auto !important;
+        max-width: 95% !important;
+        padding-bottom: 0 !important;
+    }
+
+    .booking-modal .ant-modal-content {
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .booking-modal-body {
+        flex: 1;
+        max-height: none !important;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+.booking-modal .ant-modal-content {
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+}
+
+/* Ensure Close Button Visibility */
+.booking-modal .ant-modal-close {
+    top: 12px !important;
+    right: 12px !important;
+    background: rgba(243, 244, 246, 0.8) !important;
+    /* light gray to match header */
+    border-radius: 50% !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1000 !important;
+    transition: all 0.2s;
+}
+
+.booking-modal .ant-modal-close:hover {
+    background: #e5e7eb !important;
+}
+
+.booking-modal .ant-modal-close-x {
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    font-size: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.booking-modal-header {
+    padding: 0.75rem 1rem;
+    padding-right: 3rem;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.booking-modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.booking-modal-body {
+    padding: 0.5rem 0.75rem;
+    max-height: 48vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+
+/* Custom Scrollbar for cleaner UI */
+.booking-modal-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.booking-modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.booking-modal-body::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.booking-modal-body::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+}
+
+/* Step 1: Layout */
+.modal-step-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Desktop Layout tweaks if needed, but keeping Vertical as per user request */
+@media (min-width: 992px) {
+    .modal-step-container {
+        /* User requested Vertical Layout (Calendar Top, Slots Bottom) */
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+/* Calendar Wrapper */
+.modal-calendar-wrapper {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* Hide default heavy header lines */
+.modal-calendar-wrapper .ant-picker-calendar-header {
+    display: none;
+}
+
+.modal-calendar-wrapper .ant-picker-body {
+    padding: 0 !important;
+}
+
+/* Headers (Mo, Tu, We...) */
+.modal-calendar-wrapper .ant-picker-content th {
+    color: #9ca3af;
+    font-weight: 500;
+    font-size: 0.8rem;
+    padding-bottom: 0.25rem;
+}
+
+/* Date Cells */
+.modal-calendar-wrapper .ant-picker-cell {
+    padding: 1px 0 !important;
+}
+
+.modal-calendar-wrapper .ant-picker-cell-inner {
+    min-width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+    border-radius: 50% !important;
+    /* Fully circular */
+    font-weight: 500;
+    font-size: 0.9rem !important;
+    color: #111827;
+    margin: 0 auto !important;
+}
+
+/* Selected Day - Filled Blue */
+.modal-calendar-wrapper .ant-picker-cell-selected .ant-picker-cell-inner {
+    background: #3B82F6 !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Today - Blue Outline ONLY */
+.modal-calendar-wrapper .ant-picker-cell-today:not(.ant-picker-cell-selected) .ant-picker-cell-inner::before {
+    border: 2px solid #3B82F6 !important;
+    border-radius: 14px !important;
+}
+
+.modal-calendar-wrapper .ant-picker-cell-today:not(.ant-picker-cell-selected) .ant-picker-cell-inner {
+    color: #111827;
+    font-weight: 700;
+}
+
+/* Disabled */
+.modal-calendar-wrapper .ant-picker-cell-disabled .ant-picker-cell-inner {
+    color: #d1d5db;
+    background: transparent;
+}
+
+/* Gray out dates from other months */
+.modal-calendar-wrapper .ant-picker-cell:not(.ant-picker-cell-in-view) .ant-picker-cell-inner {
+    color: #e5e7eb;
+    font-weight: 400;
+}
+
+/* Mobile Responsive Adjustments for Calendar and Layout */
+@media (max-width: 576px) {
+    .booking-modal-body {
+        padding: 0.75rem !important;
+        /* Reduced from 1rem */
+        max-height: calc(100vh - 120px);
+        padding-bottom: 4rem !important;
+    }
+
+    .modal-calendar-wrapper {
+        padding: 0.5rem !important;
+    }
+
+    /* Shrink cells significantly for mobile */
+    .modal-calendar-wrapper .ant-picker-cell-inner {
+        min-width: 28px !important;
+        /* Smaller */
+        width: 28px !important;
+        height: 28px !important;
+        line-height: 28px !important;
+        border-radius: 8px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .modal-calendar-wrapper .ant-picker-content th {
+        font-size: 0.8rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .modal-summary-card {
+        padding: 0.75rem !important;
+        /* Reduced padding */
+    }
+
+    .modal-summary-row {
+        padding: 0.5rem 0;
+        /* Tighter rows */
+    }
+
+    .payment-form {
+        gap: 0.75rem;
+        /* Reduced gap */
+    }
+
+    .form-input {
+        padding: 0.5rem;
+        /* Smaller input padding */
+        font-size: 0.9rem;
+    }
+}
+
+/* Slots Grid Container */
+.slots-scroll-container {
+    padding: 0.5rem;
+}
+
+/* Industry Standard Slot Card */
+.slot-card-v2 {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    min-height: 60px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+/* Hover State */
+.slot-card-v2:not(.disabled):not(.selected):hover {
+    border-color: #3b82f6;
+    background: #f8fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Selected State */
+.slot-card-v2.selected {
+    background-color: #eff6ff;
+    /* Light primary bg */
+    border: 2px solid #3b82f6;
+    /* Primary border */
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Disabled/Booked State */
+.slot-card-v2.disabled {
+    background-color: #f1f5f9;
+    border-color: #f1f5f9;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Typography */
+.slot-time-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    letter-spacing: -0.01em;
+}
+
+.slot-card-v2.disabled {
+    opacity: 0.5;
+}
+
+.slot-card-v2.disabled .slot-time-text {
+    color: #94a3b8;
+}
+
+/* Price Pill Badge */
+.slot-price-pill {
+    background-color: #ecfdf5;
+    color: #059669;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.slot-booked-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ef4444;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Button styles moved to global .btn-pill in index.css */
+
+/* Modern Summary Card */
+.modal-summary-card {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #f1f5f9;
+}
+
+.modal-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.modal-summary-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.modal-summary-row:first-child {
+    padding-top: 0;
+}
+
+.modal-summary-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.modal-summary-value {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.modal-summary-row.total {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid #e2e8f0;
+    border-bottom: none;
+}
+
+.modal-summary-label.total {
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.modal-summary-value.total {
+    color: #059669;
+    /* Emerald Green */
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Payment Tabs */
+.payment-tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.payment-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.payment-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Payment Form */
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-col {
+    flex: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-input {
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #1e293b;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.payment-total {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px dashed #e2e8f0;
+    padding-bottom: 20px;
+    /* Ensure space at bottom */
+}
+
+.payment-total-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.payment-total-amount {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+/* Modal Footer */
+.modal-footer {
+    padding: 1rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+}
+
+.modal-footer button {
+    min-width: 110px;
+    height: 48px !important;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: transform 0.1s;
+}
+
+.modal-footer button:active {
+    transform: scale(0.98);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 576px) {
+    .modal-footer {
+        flex-direction: row;
+        /* Side by side on mobile */
+        padding: 0.75rem 1rem;
+        gap: 12px;
+        flex-shrink: 0;
+        /* Prevent shrinking */
+        position: sticky;
+        bottom: 0;
+        background: white;
+        z-index: 100;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    .modal-footer button {
+        flex: 1;
+        /* Equal width */
+        width: auto !important;
+        margin: 0 !important;
+        font-size: 14px;
+    }
+
+    /* Ensure body doesn't overlap footer */
+    .booking-modal-body {
+        padding-bottom: 0;
+    }
+}
+
+.btn-pill-primary {
+    margin-bottom: 0px;
+    /* Remove bottom margin specific to this btn class if needed */
+}
+
+.form-row {
+    flex-direction: column;
+    gap: 16px;
+}

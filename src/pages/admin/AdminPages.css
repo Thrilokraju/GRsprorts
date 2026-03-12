@@ -1,0 +1,782 @@
+/* AdminPages.css - Sedap Dashboard Content Refined */
+
+/* Scope everything under .admin-layout-root to prevent leaking to Landing Page */
+.admin-layout-root .admin-page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sedap-text-dark);
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+}
+
+.admin-layout-root .admin-page-subtitle {
+    color: var(--sedap-text-gray);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+/* --- 2. Global Header & Filter Layouts --- */
+.admin-layout-root .admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.admin-layout-root .admin-filter-bar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+    background: white;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--sedap-border);
+    flex-wrap: wrap;
+}
+
+.admin-layout-root .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* --- 3. Cards Standardization --- */
+.admin-layout-root .admin-stat-card,
+.admin-layout-root .admin-table-card,
+.admin-layout-root .admin-chart-card,
+.admin-layout-root .admin-content-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--sedap-border);
+    transition: all 0.2s ease;
+    height: 100%;
+}
+
+.admin-layout-root .admin-chart-card {
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hover effects for interactive cards */
+.admin-layout-root .admin-stat-card.interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 4. Stat Card Specifics (Sedap Style) --- */
+.admin-layout-root .stat-card-sedap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+}
+
+.admin-layout-root .icon-circle-lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.admin-layout-root .icon-bg-green {
+    background: #E6FFFA;
+    color: #00D084;
+}
+
+.admin-layout-root .icon-bg-blue {
+    background: #EBF8FF;
+    color: #3B82F6;
+}
+
+.admin-layout-root .icon-bg-red {
+    background: #FEF2F2;
+    color: #EF4444;
+}
+
+.admin-layout-root .icon-bg-orange {
+    background: #FFF7ED;
+    color: #F97316;
+}
+
+.admin-layout-root .stat-content-wrapper {
+    flex: 1;
+}
+
+.admin-layout-root .stat-value-lg {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1F2937;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.admin-layout-root .stat-label {
+    font-size: 0.875rem;
+    color: #6B7280;
+    font-weight: 500;
+}
+
+.admin-layout-root .stat-trend-row {
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-layout-root .trend-bubble {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.admin-layout-root .trend-green {
+    background: #DCFCE7;
+    color: #16A34A;
+}
+
+.admin-layout-root .trend-red {
+    background: #FEE2E2;
+    color: #EF4444;
+}
+
+/* Filter Period Button */
+.admin-layout-root .filter-period-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid var(--sedap-border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.admin-layout-root .filter-period-btn:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.admin-layout-root .filter-icon-box {
+    width: 32px;
+    height: 32px;
+    background: #F8FAFC;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+}
+
+.admin-layout-root .filter-text-label {
+    font-size: 10px;
+    color: #94A3B8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-layout-root .filter-text-value {
+    font-size: 13px;
+    color: #334155;
+    font-weight: 600;
+}
+
+/* Chart Styling */
+.admin-layout-root .chart-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.admin-layout-root .chart-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin: 0;
+}
+
+.admin-layout-root .chart-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #6B7280;
+}
+
+.admin-layout-root .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.admin-layout-root .legend-dot-box {
+    width: 10px;
+    height: 10px;
+    background: #FF5B5B;
+    border-radius: 2px;
+}
+
+.admin-layout-root .legend-dot-fill-red {
+    width: 8px;
+    height: 8px;
+    background: #FF5B5B;
+    border-radius: 50%;
+}
+
+/* Donut Chart Layout */
+.admin-layout-root .donut-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    padding-top: 20px;
+}
+
+.admin-layout-root .donut-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.admin-layout-root .donut-label-value {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #1F2937;
+}
+
+.admin-layout-root .donut-label-text {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #9CA3B8;
+    text-align: center;
+}
+
+/* Save Report Button */
+.admin-layout-root .save-report-btn {
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-weight: 500;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- 6. Table Standardization --- */
+.admin-layout-root .ant-table-sedap .ant-table-thead>tr>th {
+    background: transparent !important;
+    border-bottom: 1px solid #F1F5F9;
+    color: #94A3B8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 16px;
+}
+
+.admin-layout-root .ant-table-sedap .ant-table-tbody>tr>td {
+    padding: 16px;
+    border-bottom: 1px solid #F8FAFC;
+    color: #334155;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.admin-layout-root .ant-table-sedap .ant-table-tbody>tr:hover>td {
+    background: #F8FAFC !important;
+}
+
+.admin-layout-root .status-tag {
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    border: none;
+}
+
+/* --- 7. Button & Input Standardization (SCOPED) --- */
+.admin-layout-root .ant-btn {
+    height: 40px;
+    border-radius: 10px;
+    font-weight: 500;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-layout-root .ant-btn-primary {
+    background-color: #0F172A;
+    border-color: #0F172A;
+}
+
+.admin-layout-root .ant-btn-primary:hover {
+    background-color: #1E293B !important;
+    border-color: #1E293B !important;
+}
+
+.admin-layout-root .ant-input,
+.admin-layout-root .ant-select-selector,
+.admin-layout-root .ant-picker {
+    border-radius: 10px !important;
+    border-color: #E2E8F0 !important;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.admin-layout-root .ant-input:focus,
+.admin-layout-root .ant-select-selector:focus,
+.admin-layout-root .ant-picker-focused {
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* --- 8. Date Picker Refinement (Specific fix request) --- */
+.admin-layout-root .ant-picker {
+    height: 40px;
+    padding: 4px 11px;
+}
+
+.admin-layout-root .ant-picker-range .ant-picker-active-bar {
+    background: #0F172A;
+}
+
+/* Filter Buttons Group */
+.admin-layout-root .action-btns-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.icon-bg-red {
+    background: #FFF5F5;
+    color: #F56565;
+}
+
+.icon-bg-orange {
+    background: #FFFAF0;
+    color: #ED8936;
+}
+
+.stat-content-wrapper {
+    flex-grow: 1;
+}
+
+.stat-value-lg {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--sedap-text-dark);
+    line-height: 1.2;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--sedap-text-gray);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.stat-trend-row {
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.trend-bubble {
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.trend-green {
+    color: #00D084;
+    background: #E6FFFA;
+}
+
+.trend-red {
+    color: #F56565;
+    background: #FFF5F5;
+}
+
+/* --- 5. Table Customization (Normalize Ant Table) --- */
+.admin-table-card .ant-table-wrapper {
+    background: transparent;
+}
+
+.admin-table-card .ant-table {
+    background: transparent;
+}
+
+.admin-table-card .ant-table-thead>tr>th {
+    background: #F7FAFC;
+    color: #4A5568;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--sedap-border);
+    padding: 16px;
+}
+
+.admin-table-card .ant-table-tbody>tr>td {
+    padding: 16px;
+    border-bottom: 1px solid #EDF2F7;
+    color: var(--sedap-text-dark);
+    font-size: 0.9rem;
+}
+
+.admin-table-card .ant-table-tbody>tr:last-child>td {
+    border-bottom: none;
+}
+
+.status-tag {
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    border: none;
+}
+
+/* --- 6. Chart Components --- */
+.chart-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.chart-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--sedap-text-dark);
+    margin: 0;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #718096;
+    font-weight: 500;
+}
+
+.legend-dot-box,
+.legend-dot-fill-red {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.legend-dot-box {
+    border: 2px solid #CBD5E0;
+}
+
+.legend-dot-fill-red {
+    background: #FF5B5B;
+}
+
+.donut-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    padding: 24px 0;
+}
+
+.donut-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.donut-label-value {
+    position: absolute;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--sedap-text-dark);
+}
+
+.donut-label-text {
+    position: absolute;
+    bottom: -28px;
+    font-size: 0.75rem;
+    color: #A0AEC0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* --- 7. Button & Input Standardization --- */
+.ant-btn {
+    box-shadow: none !important;
+    border-radius: 8px;
+    font-weight: 500;
+    height: 40px;
+    /* Standardize height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ant-btn-primary {
+    background-color: var(--sedap-green);
+    border-color: var(--sedap-green);
+}
+
+.ant-btn-primary:hover {
+    background-color: #00B371 !important;
+    border-color: #00B371 !important;
+}
+
+.ant-input,
+.ant-picker,
+.ant-select-selector {
+    border-radius: 8px !important;
+    height: 40px !important;
+    /* Force exact height */
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    border-color: #E2E8F0 !important;
+    box-shadow: none !important;
+    font-size: 0.9rem !important;
+}
+
+/* Ensure aligned placement for Select content */
+.ant-select-single .ant-select-selector .ant-select-selection-item {
+    line-height: 38px !important;
+    /* height - 2px border */
+}
+
+/* Specific DatePicker Refinements */
+.ant-picker {
+    padding: 4px 11px 4px !important;
+    /* Match Input padding structure */
+}
+
+.ant-picker-input>input {
+    font-size: 0.9rem !important;
+    font-weight: 500;
+    color: var(--sedap-text-dark);
+}
+
+.ant-picker-range .ant-picker-active-bar {
+    background: var(--sedap-green) !important;
+}
+
+.ant-picker-focused {
+    border-color: var(--sedap-green) !important;
+    box-shadow: 0 0 0 2px rgba(0, 208, 132, 0.1) !important;
+}
+
+.ant-picker-suffix {
+    color: #A0AEC0 !important;
+}
+
+/* --- 8. Specific Page Layouts --- */
+
+/* Dashboard Specifics */
+.dashboard-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.filter-period-btn {
+    background: white;
+    border: 1px solid var(--sedap-border);
+    padding: 8px 16px;
+    /* Optimized padding */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.filter-icon-box {
+    width: 32px;
+    height: 32px;
+    background: #F7FAFC;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sedap-text-dark);
+}
+
+/* Inventory Styles Preserved */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 24px;
+    padding-bottom: 40px;
+}
+
+@media (min-width: 640px) {
+    .inventory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .inventory-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1280px) {
+    .inventory-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.swiggy-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--sedap-border);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.swiggy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.1);
+}
+
+.swiggy-card-img-box {
+    width: 100%;
+    height: 200px;
+    position: relative;
+}
+
+.swiggy-card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiggy-card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    z-index: 10;
+}
+
+.swiggy-card-title {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 700;
+    z-index: 20;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.swiggy-rating-pill {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    background: #22c55e;
+    color: white;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.swiggy-rating-pill.low-stock {
+    background: #ef4444;
+}
+
+.swiggy-card-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1;
+}
+
+.swiggy-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #4A5568;
+}
+
+.swiggy-category {
+    color: #718096;
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.swiggy-price {
+    font-weight: 700;
+    color: var(--sedap-text-dark);
+    font-size: 1rem;
+}
+
+.swiggy-separator-line {
+    height: 1px;
+    background: #E2E8F0;
+    width: 100%;
+}
+
+.action-btns-row {
+    display: flex;
+    gap: 8px;
+}

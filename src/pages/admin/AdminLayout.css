@@ -1,0 +1,246 @@
+/* AdminLayout.css - Sedap Theme Refined */
+
+:root {
+    --sedap-bg: #F9FAFB;
+    --sedap-green: #00D084;
+    --sedap-green-light: #E6FFFA;
+    --sedap-text-dark: #2D3748;
+    --sedap-text-gray: #A0AEC0;
+    --sedap-white: #FFFFFF;
+    --sedap-border: #E2E8F0;
+    --sedap-sidebar-width: 260px;
+    --sedap-header-height: 72px;
+}
+
+.admin-layout-root {
+    min-height: 100vh;
+    background: var(--sedap-bg);
+}
+
+/* Sidebar Styling */
+.admin-sider {
+    background: var(--sedap-white) !important;
+    border-right: 1px solid var(--sedap-border);
+    height: 100vh;
+    position: sticky !important;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.admin-logo-container {
+    height: var(--sedap-header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 12px;
+    border-bottom: 1px solid transparent;
+    /* Keep consistent spacing */
+}
+
+.admin-logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--sedap-green);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    box-shadow: 0 4px 6px rgba(0, 208, 132, 0.25);
+}
+
+.admin-logo-text {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--sedap-text-dark);
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.admin-logo-subtext {
+    font-size: 0.7rem;
+    color: var(--sedap-text-gray);
+    margin: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Menu Customization */
+.custom-admin-menu {
+    border-right: none !important;
+    padding: 12px 12px !important;
+    background: transparent !important;
+}
+
+.custom-admin-menu .ant-menu-item {
+    margin: 4px 0 !important;
+    border-radius: 8px !important;
+    color: #4A5568 !important;
+    /* Slightly darker than original gray for better contrast */
+    font-weight: 500;
+    font-size: 0.9rem !important;
+    height: 40px !important;
+    /* Compact height */
+    line-height: 40px !important;
+    padding-left: 12px !important;
+    /* Consistent padding */
+    transition: all 0.2s ease;
+}
+
+/* Icon Alignment */
+.custom-admin-menu .ant-menu-item .anticon {
+    font-size: 1.1rem !important;
+    margin-right: 10px !important;
+    vertical-align: -0.125em;
+}
+
+/* Active State - Floating Pill */
+.custom-admin-menu .ant-menu-item-selected {
+    background-color: rgba(0, 208, 132, 0.08) !important;
+    /* Subtle green background */
+    color: var(--sedap-green) !important;
+    font-weight: 600 !important;
+}
+
+/* Hover State */
+.custom-admin-menu .ant-menu-item:hover:not(.ant-menu-item-selected) {
+    color: var(--sedap-text-dark) !important;
+    background-color: #F7FAFC !important;
+}
+
+/* Header Styling */
+.admin-header {
+    background: var(--sedap-white) !important;
+    padding: 0 32px !important;
+    /* Match layout padding */
+    height: var(--sedap-header-height) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    border-bottom: 1px solid var(--sedap-border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Search Bar */
+.sedap-search-wrapper {
+    position: relative;
+    width: 280px;
+}
+
+.sedap-search-input {
+    width: 100%;
+    background: #F7FAFC;
+    border: 1px solid #E2E8F0;
+    height: 40px;
+    /* Match button height */
+    border-radius: 8px;
+    padding-left: 42px;
+    padding-right: 16px;
+    color: var(--sedap-text-dark);
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.sedap-search-input:focus {
+    background: white;
+    border-color: var(--sedap-green);
+    box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.1);
+}
+
+.search-icon-placeholder {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #A0AEC0;
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-icon-btn {
+    color: #718096;
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.header-icon-btn:hover {
+    color: var(--sedap-text-dark);
+    background: #F7FAFC;
+}
+
+.header-user-separator {
+    width: 1px;
+    height: 24px;
+    background: #E2E8F0;
+    margin: 0 4px;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.header-user:hover {
+    background: #F7FAFC;
+}
+
+.header-user-info {
+    text-align: right;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--sedap-text-dark);
+    font-size: 0.875rem;
+    line-height: 1.2;
+}
+
+.user-role {
+    font-size: 0.75rem;
+    color: #A0AEC0;
+    font-weight: 500;
+}
+
+.admin-main-container {
+    background: var(--sedap-bg);
+    padding: 32px;
+    /* Consistent padded area */
+    min-height: calc(100vh - var(--sedap-header-height));
+    overflow-x: hidden;
+}
+
+.admin-grid-container {
+    max-width: 1600px;
+    /* Prevent stretching on huge screens */
+    margin: 0 auto;
+}
